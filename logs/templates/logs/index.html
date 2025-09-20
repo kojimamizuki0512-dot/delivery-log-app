@@ -1,0 +1,53 @@
+{% extends 'logs/base.html' %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>ダッシュボード</h1>
+    <a href="{% url 'add_log' %}" class="btn btn-primary">新しい記録を追加する</a>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">合計報酬額</h5>
+          <p class="card-text fs-4 fw-bold">{{ dashboard.total_fee|default:"0" }}円</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">合計配達件数</h5>
+          <p class="card-text fs-4 fw-bold">{{ dashboard.total_count|default:"0" }}件</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">平均報酬単価</h5>
+          <p class="card-text fs-4 fw-bold">{{ dashboard.average_fee|floatformat:0|default:"0" }}円</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2 class="mb-3">配達記録一覧</h2>
+  
+  {% for log in logs %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ log.restaurant_name }}</h5>
+        <p class="card-text">報酬: {{ log.fee }}円 | 距離: {{ log.distance }}km</p>
+        <p class="card-text"><small class="text-muted">記録日時: {{ log.created_at }}</small></p>
+        <a href="{% url 'edit_log' log.id %}" class="btn btn-sm btn-outline-secondary">編集</a>
+        <a href="{% url 'delete_log' log.id %}" class="btn btn-sm btn-outline-danger">削除</a>
+      </div>
+    </div>
+  {% empty %}
+    <p class="alert alert-info">まだ記録がありません。</p>
+  {% endfor %}
+{% endblock %}

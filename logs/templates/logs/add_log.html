@@ -1,0 +1,11 @@
+{% extends 'logs/base.html' %}
+
+{% block content %}
+  <h1>新しい配達記録を追加</h1>
+  <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success">保存</button>
+      <a href="{% url 'index' %}" class="btn btn-secondary">キャンセル</a>
+  </form>
+{% endblock %}

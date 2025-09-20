@@ -1,0 +1,13 @@
+# Virtual Environment
+venv/
+
+# Django cache files
+__pycache__/
+*.pyc
+
+# Database file
+db.sqlite3
+*.sqlite3
+
+# Editor specific files
+.vscode/
